@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Little Notebook</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">☁️</span>
+            <div>
+                <h2>My Notebook</h2>
+                <small>My little space</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MENU</p>
+
+        <nav>
+            <button class="nav-btn active" data-view="all">
+                🏠 All Notes
+            </button>
+
+            <button class="nav-btn" data-view="favorites">
+                💙 Favorites
+            </button>
+
+            <button class="nav-btn" data-view="pinned">
+                📌 Pinned Notes
+            </button>
+        </nav>
+
+        <p class="menu-title">CATEGORIES</p>
+
+        <nav>
+            <button class="nav-btn" data-category="Study">
+                🎓 Study
+            </button>
+
+            <button class="nav-btn" data-category="Personal">
+                💭 Personal
+            </button>
+
+            <button class="nav-btn" data-category="Journal">
+                📔 Journal
+            </button>
+
+            <button class="nav-btn" data-category="Ideas">
+                💡 Ideas
+            </button>
+
+            <button class="nav-btn" data-category="Shopping">
+                🛍️ Shopping
+            </button>
+
+            <button class="nav-btn" data-category="Travel">
+                ✈️ Travel
+            </button>
+
+            <button class="nav-btn" data-category="Other">
+                📚 Other
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="themeBtn" class="nav-btn">
+                🌙 Dark Mode
+            </button>
+
+            <button id="exportBtn" class="nav-btn">
+                📤 Backup Notes
+            </button>
+
+            <button id="importBtn" class="nav-btn">
+                📥 Restore Notes
+            </button>
+
+            <input type="file" id="importFile"
+                   accept=".json" hidden>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>My Little Notebook ☁️</h1>
+                <p id="todayDate">Your personal space</p>
+            </div>
+
+            <button id="addBtn" class="primary-btn">
+                + New Note
+            </button>
+        </header>
+
+
+        <!-- WELCOME -->
+        <section class="welcome-card">
+            <div>
+                <h2>Hello, Welcome Back! 🩵</h2>
+
+                <p>
+                    Keep your thoughts, memories and ideas
+                    in one beautiful place.
+                </p>
+            </div>
+
+            <div class="welcome-icon">🦋</div>
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>📝</span>
+                <h2 id="totalNotes">0</h2>
+                <p>Total Notes</p>
+            </div>
+
+            <div class="stat-card">
+                <span>💙</span>
+                <h2 id="favoriteCount">0</h2>
+                <p>Favorites</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📌</span>
+                <h2 id="pinnedCount">0</h2>
+                <p>Pinned Notes</p>
+            </div>
+
+        </section>
+
+
+        <!-- SEARCH -->
+        <section class="search-area">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="🔍 Search your notes..."
+            >
+
+            <select id="sortSelect">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="az">Title A - Z</option>
+            </select>
+
+        </section>
+
+
+        <!-- NOTE FORM -->
+        <section id="noteForm" class="note-form hidden">
+
+            <h2 id="formHeading">Create New Note ✨</h2>
+
+            <label for="noteTitle">Note Title</label>
+
+            <input
+                type="text"
+                id="noteTitle"
+                placeholder="Give your note a title..."
+            >
+
+            <label for="noteCategory">Category</label>
+
+            <select id="noteCategory">
+                <option value="Study">🎓 Study</option>
+                <option value="Personal">💭 Personal</option>
+                <option value="Journal">📔 Journal</option>
+                <option value="Ideas">💡 Ideas</option>
+                <option value="Shopping">🛍️ Shopping</option>
+                <option value="Travel">✈️ Travel</option>
+                <option value="Other">📚 Other</option>
+            </select>
+
+            <label for="noteContent">Your Note</label>
+
+            <textarea
+                id="noteContent"
+                placeholder="Write anything you want to remember..."
+            ></textarea>
+
+            <label for="noteTags">Tags (optional)</label>
+
+            <input
+                type="text"
+                id="noteTags"
+                placeholder="Example: important, ideas, work"
+            >
+
+            <div class="form-actions">
+                <button id="saveBtn" class="primary-btn">
+                    Save Note 💙
+                </button>
+
+                <button id="cancelBtn" class="secondary-btn">
+                    Cancel
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- NOTES -->
+        <section class="notes-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="viewTitle">All Notes</h2>
+                    <p id="noteSubtitle">Your memories in one place.</p>
+                </div>
+
+                <span id="resultCount">0 notes</span>
+            </div>
+
+            <div id="notesContainer" class="notes-grid"></div>
+
+        </section>
+
+
+        <footer>
+            Made with love 🩵 My Little Notebook
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
